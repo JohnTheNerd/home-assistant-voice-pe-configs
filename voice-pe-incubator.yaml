@@ -17,3 +17,8 @@ external_components:
       ref: ${incubator_ref}
     refresh: 0s
     components: [voice_incubator, loopback]
+
+
+# Allow up to five minutes from wake detection through reply playback.
+voice_incubator:
+  call_timeout: 300s
