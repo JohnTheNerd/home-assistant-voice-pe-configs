@@ -1,7 +1,7 @@
 # Keep the installed device name and Wi-Fi settings. Check all !secret names.
 esphome:
-  name: hallway-voice-pe
-  friendly_name: Hallway Voice PE
+  name: basement-voice-pe
+  friendly_name: Basement Voice PE
   name_add_mac_suffix: false
 
 wifi:
