@@ -1,17 +1,27 @@
-ota:
-  - platform: esphome
-    id: !extend ota_esphome
-    password: !secret "office_voice_pe_ota_password"
-
+# Keep the installed device name and Wi-Fi settings. Check all !secret names.
 esphome:
   name: office-voice-pe
   friendly_name: Office Voice PE
   name_add_mac_suffix: false
 
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # If mDNS cannot reach this PE, set use_address to its current IP here.
+
+improv_serial:
+
+api:
+  encryption:
+    key: !secret encryption_key
+
+ota:
+  - platform: esphome
+    encryption:
+
 packages:
   additions:
     url: https://github.com/JohnTheNerd/home-assistant-voice-pe-configs
-    files:
-      - path: voice-pe-additions.yaml
     ref: master
     refresh: 0s
+    files: [voice-pe-incubator.yaml]

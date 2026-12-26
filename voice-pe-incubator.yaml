@@ -1,0 +1,19 @@
+# Track OHF-Voice main when Device Builder validates or builds this package.
+# Keep both local validation files under components/ beside your device YAML.
+substitutions:
+  incubator_ref: main
+
+packages:
+  hardware:
+    url: https://github.com/OHF-Voice/firmware-voice-incubator
+    ref: ${incubator_ref}
+    refresh: 0s
+    files: [devices/voice-pe.yaml]
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/OHF-Voice/firmware-voice-incubator
+      ref: ${incubator_ref}
+    refresh: 0s
+    components: [voice_incubator, loopback]
